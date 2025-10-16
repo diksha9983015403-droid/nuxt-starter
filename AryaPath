@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AryaPath</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>AryaPath</h1>
+        <p>Bringing Ancient Wisdom to Modern Learners</p>
+    </header>
+
+    <nav>
+        <button class="topic-btn" data-topic="mahabharata">Mahabharata</button>
+        <button class="topic-btn" data-topic="ramayana">Ramayana</button>
+        <button class="topic-btn" data-topic="panchatantra">Panchatantra</button>
+        <button class="topic-btn" data-topic="vedicmaths">Vedic Maths</button>
+    </nav>
+
+    <main id="content">
+        <h2>Welcome to AryaPath</h2>
+        <p>Select a topic above to explore stories, wisdom, and techniques from ancient knowledge.</p>
+        <img src="images/arya_path_logo.png" alt="AryaPath Logo" class="main-image">
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AryaPath | All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f5f0;
+    color: #333;
+}
+
+header {
+    text-align: center;
+    background: linear-gradient(90deg, #4CAF50, #66bb6a);
+    color: white;
+    padding: 30px 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 1.1rem;
+}
+
+/* Navigation Buttons */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+nav button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+nav button:hover {
+    background-color: #45a049;
+    transform: translateY(-3px);
+}
+
+/* Main Content */
+main {
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+.welcome-card, .topic-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+}
+
+.welcome-card:hover, .topic-card:hover {
+    transform: translateY(-
+
+const topicButtons = document.querySelectorAll('.topic-btn');
+const content = document.getElementById('content');
+
+const topics = {
+    mahabharata: {
+        title: "Mahabharata",
+        image: "images/mahabharata.jpg",
+        story: "The Mahabharata is an epic narrative of the Kurukshetra War and the fates of the Kaurava and Pandava princes. It teaches duty, righteousness, and the consequences of actions.",
+        guidingFactors: [
+            "Dharma (Righteousness)",
+            "Karma (Actions)",
+            "Leadership and Strategy",
+            "Family Values and Conflict"
+        ]
+    },
+    ramayana: {
+        title: "Ramayana",
+        image: "images/ramayana.jpg",
+        story: "The Ramayana tells the story of Prince Rama, his wife Sita, and his loyal companion Hanuman. It emphasizes morality, devotion, and the triumph of good over evil.",
+        guidingFactors: [
+            "Duty and Honor",
+            "Loyalty and Devotion",
+            "Courage and Compassion",
+            "Ethical Leadership"
+        ]
+    },
+    panchatantra: {
+        title: "Panchatantra",
+        image: "images/panchatantra.jpg",
+        story: "The Panchatantra is a collection of ancient fables with moral lessons. Each story conveys wisdom on strategy, intelligence, and ethical behavior.",
+        guidingFactors: [
+            "Wisdom and Intelligence",
+            "Strategy and Decision Making",
+            "Ethical Conduct",
+            "Problem-Solving Skills"
+        ]
+    },
+    vedicmaths: {
+        title: "Vedic Maths",
+        image: "images/vedicmaths.jpg",
+        story: "Vedic Maths consists of mental calculation techniques that make arithmetic faster and easier. It includes tricks for multiplication, division, squares, cubes, and more.",
+        guidingFactors: [
+            "Speed and Accuracy",
+            "Mental Calculation",
+            "Pattern Recognition",
+            "Logical Thinking"
+        ]
+    }
+};
+
+topicButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const topic = topics[btn.dataset.topic];
+        content.innerHTML = `
+            <div class="topic-card">
+                <h2>${topic.title}</h2>
+                <img src="${topic.image}" alt="${topic.title}">
+                <p>${topic.story}</p>
+                <h3>Guiding Factors:</h3>
+                <ul>
+                    ${topic.guidingFactors.map(factor => `<li>${factor}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+
+        if(btn.dataset.topic === 'vedicmaths') {
+            content.innerHTML += `
+                <div class="topic-card">
+                    <h3>Sample Tricks:</h3>
+                    <ul>
+                        <li>Multiplying numbers close to 10, 100, or 1000 using sutras</li>
+                        <li>Finding squares of numbers ending in 5 quickly</li>
+                        <li>Using vertically and crosswise method for multiplication</li>
+                    </ul>
+                </div>
+            `;
+        }
+    });
+});
